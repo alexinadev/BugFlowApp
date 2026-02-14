@@ -30,6 +30,11 @@ export class TicketsController {
     return this.ticketsService.findAll();
   }
 
+  @Get('user/:userId')
+  findByUser(@Param('userId') userId: string): Ticket[] {
+    return this.ticketsService.findByUser(userId);
+  }
+
   @Get(':id')
   findOne(@Param('id') id: string): Ticket {
     const ticket = this.ticketsService.findOne(id);

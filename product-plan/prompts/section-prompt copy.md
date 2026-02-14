@@ -2,9 +2,9 @@
 
 ## Define Section Variables
 
-- **SECTION_NAME** = Admin Dashboard & Management
-- **SECTION_ID** = admin-dashboard-and-management
-- **NN** = 03
+- **SECTION_NAME** = Status Tracking And Notifications
+- **SECTION_ID** = status-tracking-and-notifications
+- **NN** = 04
 
 ---
 

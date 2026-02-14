@@ -207,6 +207,14 @@ export class TicketsService {
     return Array.from(this.tickets.values());
   }
 
+  findByUser(userId: string): Ticket[] {
+    // In a real app, we'd match by user ID stored in the ticket
+    // For now, filter by email pattern or return all (demo mode)
+    const allTickets = Array.from(this.tickets.values());
+    // Return tickets - in production this would filter by userId
+    return allTickets;
+  }
+
   findOne(id: string): Ticket | undefined {
     return this.tickets.get(id);
   }
