@@ -1,4 +1,4 @@
-import type { Ticket, TicketSeverity, TicketStatus, EnvironmentDetails, Attachment, User, Comment } from '../types'
+import type { Ticket, TicketSeverity, TicketStatus, EnvironmentDetails, Attachment, User, Comment, Notification } from '../types'
 
 export interface CreateTicketRequest {
   title: string
@@ -211,6 +211,122 @@ export async function addComment(ticketId: string, content: string, isPublic: bo
     return {
       success: true,
       comment,
+    }
+  } catch (error) {
+    return {
+      success: false,
+      error: error instanceof Error ? error.message : 'An unexpected error occurred',
+    }
+  }
+}
+
+// =============================================================================
+// User Tickets & Notifications (Status Tracking)
+// =============================================================================
+
+export interface GetUserTicketsResponse {
+  success: boolean
+  tickets: Ticket[]
+  error?: string
+}
+
+export interface GetUserNotificationsResponse {
+  success: boolean
+  notifications: Notification[]
+  error?: string
+}
+
+export interface MarkNotificationReadResponse {
+  success: boolean
+  error?: string
+}
+
+// Mock user ID for development - in production this would come from auth context
+const MOCK_USER_ID = 'U-001'
+
+export async function getUserTickets(): Promise<GetUserTicketsResponse> {
+  try {
+    const response = await fetch(`${API_BASE_URL}/tickets/user/${MOCK_USER_ID}`, {
+      method: 'GET',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+    })
+
+    if (!response.ok) {
+      const errorData = await response.json().catch(() => ({}))
+      return {
+        success: false,
+        tickets: [],
+        error: errorData.message || `HTTP error ${response.status}`,
+      }
+    }
+
+    const tickets = await response.json()
+    return {
+      success: true,
+      tickets,
+    }
+  } catch (error) {
+    return {
+      success: false,
+      tickets: [],
+      error: error instanceof Error ? error.message : 'An unexpected error occurred',
+    }
+  }
+}
+
+export async function getUserNotifications(): Promise<GetUserNotificationsResponse> {
+  try {
+    const response = await fetch(`${API_BASE_URL}/notifications/${MOCK_USER_ID}`, {
+      method: 'GET',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+    })
+
+    if (!response.ok) {
+      const errorData = await response.json().catch(() => ({}))
+      return {
+        success: false,
+        notifications: [],
+        error: errorData.message || `HTTP error ${response.status}`,
+      }
+    }
+
+    const notifications = await response.json()
+    return {
+      success: true,
+      notifications,
+    }
+  } catch (error) {
+    return {
+      success: false,
+      notifications: [],
+      error: error instanceof Error ? error.message : 'An unexpected error occurred',
+    }
+  }
+}
+
+export async function markNotificationRead(notificationId: string): Promise<MarkNotificationReadResponse> {
+  try {
+    const response = await fetch(`${API_BASE_URL}/notifications/${notificationId}/read`, {
+      method: 'PATCH',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+    })
+
+    if (!response.ok) {
+      const errorData = await response.json().catch(() => ({}))
+      return {
+        success: false,
+        error: errorData.message || `HTTP error ${response.status}`,
+      }
+    }
+
+    return {
+      success: true,
     }
   } catch (error) {
     return {
