@@ -1,5 +1,20 @@
-import { Controller, Get, Post, Body, Param, Patch, NotFoundException } from '@nestjs/common';
-import { TicketsService, CreateTicketDto, Ticket, UpdateTicketStatusDto, AssignTicketDto, AddCommentDto } from './tickets.service';
+import {
+  Controller,
+  Get,
+  Post,
+  Body,
+  Param,
+  Patch,
+  NotFoundException,
+} from '@nestjs/common';
+import {
+  TicketsService,
+  CreateTicketDto,
+  Ticket,
+  UpdateTicketStatusDto,
+  AssignTicketDto,
+  AddCommentDto,
+} from './tickets.service';
 
 @Controller('api/tickets')
 export class TicketsController {
@@ -33,10 +48,7 @@ export class TicketsController {
   }
 
   @Patch(':id/assign')
-  assign(
-    @Param('id') id: string,
-    @Body() assignDto: AssignTicketDto,
-  ): Ticket {
+  assign(@Param('id') id: string, @Body() assignDto: AssignTicketDto): Ticket {
     return this.ticketsService.assign(id, assignDto.assignedTo);
   }
 

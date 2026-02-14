@@ -20,6 +20,8 @@ export function AdminPage() {
       
       try {
         const result = await getTickets()
+
+        console.log("Admin tickets\n"+JSON.stringify(result))
         
         if (result.success) {
           setTickets(result.tickets)
@@ -28,7 +30,7 @@ export function AdminPage() {
           setError(result.error || 'Failed to load tickets')
         }
       } catch (err) {
-        setError('An unexpected error occurred')
+        setError('An unexpected error occurred'+err)
       } finally {
         setIsLoading(false)
       }
