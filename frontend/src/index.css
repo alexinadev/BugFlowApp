@@ -1,23 +1,6 @@
-@import "tailwindcss";
-
-@theme {
-  /* Colors */
-  --color-primary: #3b82f6;
-  --color-primary-hover: #2563eb;
-  --color-secondary: #10b981;
-  --color-secondary-hover: #059669;
-  
-  /* Font families */
-  --font-heading: 'Inter', sans-serif;
-  --font-body: 'Inter', sans-serif;
-  --font-mono: 'IBM Plex Mono', monospace;
-  
-  /* Border radius */
-  --radius-sm: 0.25rem;
-  --radius-md: 0.5rem;
-  --radius-lg: 0.75rem;
-  --radius-xl: 1rem;
-}
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
 * {
   margin: 0;
@@ -26,16 +9,16 @@
 }
 
 body {
-  font-family: var(--font-body);
+  font-family: 'Inter', sans-serif;
   background-color: #f8fafc;
   color: #0f172a;
   min-height: 100vh;
 }
 
 h1, h2, h3, h4, h5, h6 {
-  font-family: var(--font-heading);
+  font-family: 'Inter', sans-serif;
 }
 
 code, pre {
-  font-family: var(--font-mono);
+  font-family: 'IBM Plex Mono', monospace;
 }
