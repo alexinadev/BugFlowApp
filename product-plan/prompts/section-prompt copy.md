@@ -2,9 +2,9 @@
 
 ## Define Section Variables
 
-- **SECTION_NAME** = Foundation
-- **SECTION_ID** = foundation
-- **NN** = 01
+- **SECTION_NAME** = Admin Dashboard & Management
+- **SECTION_ID** = admin-dashboard-and-management
+- **NN** = 03
 
 ---
 
